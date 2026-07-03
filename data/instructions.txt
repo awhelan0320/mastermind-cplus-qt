@@ -1,0 +1,42 @@
+Mastermind Game Guide
+
+Objective
+
+Guess the secret sequence of four colors.
+
+How to Play
+
+-   The game randomly chooses a secret code consisting of four colors.
+-   Available colors are Red, Green, Blue, and Yellow.
+-   A row contains your current guess.
+-   Move the mouse over a square to select it.
+-   Press the Up or Down arrow keys to cycle through the available
+    colors.
+-   When your guess is complete, click Guess.
+
+Feedback
+
+After each guess, the four indicator squares at the top are updated: -
+Black means the color in that position is correct. - White means the
+color in that position is incorrect.
+
+The feedback checks each position independently. It does not indicate
+correct colors in the wrong positions.
+
+If your guess is completely correct, you win and the game displays a
+congratulations message.
+
+Reset
+
+Click Reset to begin a new game with a newly generated secret code.
+
+Winning Strategy
+
+1.  Change only one or two positions at a time so you can see which
+    changes improve your result.
+2.  Keep track of every confirmed black indicator.
+3.  Once a position turns black, leave that color unchanged.
+4.  Focus on the remaining positions until all four indicators are
+    black.
+5.  Because feedback is position-based, think of each position as a
+    separate puzzle.
