@@ -71,10 +71,12 @@ private:
         Down
     };
 
-    /**
-     * @brief Constant representing the number of columns in the game grid.
-     */
-    static constexpr int COLUMNS = 4;
+
+    static constexpr int COLUMNS = 4; // Number of columns in the game grid
+
+    static constexpr int MAX_ROWS = 10; // Maximum number of rows for guesses
+
+    static constexpr int MAX_COLORS = 6; // Maximum number of colors available for the game
 
     /**
      * @brief Displays a dialog with instructio/    ns for playing the game.
@@ -106,12 +108,14 @@ private:
      * @brief An array of QColor objects representing the available colors for the game.
      *        This is how we map an integer index to a specific color in the game.
      */
-    std::array<QColor, COLUMNS> colors
+    std::array<QColor, MAX_COLORS> colors
     {
         Qt::red,
         Qt::green,
         Qt::blue,
-        Qt::yellow
+        Qt::yellow,
+        Qt::magenta,
+        Qt::cyan,
     };
 
     /**

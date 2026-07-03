@@ -172,7 +172,7 @@ void Mastermind::guessButtonClicked()
         headerMsg->setText(codeStr.c_str());
         deactivateLastRow();
     } else {
-        if (row < 10) {
+        if (row < MAX_ROWS) {
             addRow(row);
         }
         this->row++;
@@ -285,14 +285,14 @@ void Mastermind::updateSquare(ColorSquare *square, ArrowDirection direction)
     if(square == nullptr || !square->isActive()) return; 
     QColor currentColor = square->color();
     int nextColorIndex = 0;
-    for(int i = 0; i < 4; ++i)
+    for(int i = 0; i < MAX_COLORS; ++i)
     {
         if (currentColor == colors[i])
         {
             if(direction == ArrowDirection::Up)
-                nextColorIndex = (i + 1) % 4;
+                nextColorIndex = (i + 1) % MAX_COLORS; // Wrap around to the first color if at the end
             else if(direction == ArrowDirection::Down)
-                nextColorIndex = (i - 1 + 4) % 4; // +4 to handle negative wrap-around 
+                nextColorIndex = (i - 1 + MAX_COLORS) % MAX_COLORS; // +MAX_COLORS to handle negative wrap-around 
             square->setColor(colors[nextColorIndex]);
             break;
         }
@@ -308,7 +308,7 @@ std::array<QColor, Mastermind::COLUMNS> Mastermind::getRandomCodes()
 {
     std::array<QColor, COLUMNS> randomColors;
 
-    auto code = Utility::getRandomArray<COLUMNS>(0, 3);
+    auto code = Utility::getRandomArray<COLUMNS>(0, MAX_COLORS - 1); // Generate random indices for colors
 
     for (int i = 0; i < COLUMNS; ++i)
     {
