@@ -129,7 +129,7 @@ bool Mastermind::eventFilter(QObject *obj, QEvent *event)
 {
     if (event->type() == QEvent::Enter)
     {
-        for(int i = 0; i < COLUMNS; ++i)
+        for(int i = 0; i < squares.size(); ++i)
         {
             for (int j = 0; j < COLUMNS; ++j)
             {
